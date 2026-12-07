@@ -1,10 +1,13 @@
+from datetime import timedelta
+
 from django.shortcuts import get_object_or_404
+from django.utils import timezone
 from rest_framework import generics, serializers, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from users.models import User
-from users.permissions import IsDispatcher, IsDriver
+from users.permissions import IsAdmin, IsDispatcher, IsDriver
 from users.serializers import UserSerializer
 
 from .models import Order, Stop, Tour, Vehicle
@@ -38,6 +41,7 @@ from .services import (
     unconfirm_tour,
     update_customer_delivery_note,
     update_driver_note,
+    vehicle_utilization,
 )
 
 
@@ -54,6 +58,25 @@ def parse_date(value):
 def tour_response(tour, status_code=status.HTTP_200_OK):
     """Vrne celotno turo s postanki, da frontend takoj prikaže novo stanje"""
     return Response(TourDetailSerializer(tours_with_details().get(pk=tour.pk)).data, status=status_code)
+
+
+class VehicleUtilizationView(APIView):
+    """GET /api/vehicle-utilization/?date_from=&date_to= izkoriščenost vozil (US-13)"""
+
+    permission_classes = [IsDispatcher | IsAdmin]
+
+    def get(self, request):
+        today = timezone.localdate()
+        params = request.query_params
+        date_from = parse_date(params["date_from"]) if params.get("date_from") else today - timedelta(days=6)
+        date_to = parse_date(params["date_to"]) if params.get("date_to") else today
+        if date_from > date_to:
+            raise serializers.ValidationError("Začetek obdobja mora biti pred koncem ali na isti dan")
+        return Response({
+            "date_from": date_from,
+            "date_to": date_to,
+            "vehicles": vehicle_utilization(date_from, date_to),
+        })
 
 
 class TourListView(generics.ListAPIView):

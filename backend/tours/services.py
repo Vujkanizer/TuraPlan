@@ -578,3 +578,59 @@ def complete_tour(tour):
     tour.status = Tour.Status.COMPLETED
     tour.completed_at = timezone.now()
     tour.save()
+
+
+# Osnutek v pregled izkoriščenosti ne spada
+UTILIZATION_STATUSES = [Tour.Status.CONFIRMED, Tour.Status.IN_DELIVERY, Tour.Status.COMPLETED]
+
+# Oznaka velja samo pod to mejo; točno 50 % ni nizka izkoriščenost
+LOW_UTILIZATION = Decimal("50")
+
+
+def utilization_percent(used, capacity):
+    """Odstotek zasedenosti na eno decimalko"""
+    return (Decimal(used) / Decimal(capacity) * Decimal(100)).quantize(Decimal("0.1"))
+
+
+def average_percent(values):
+    """Povprečje že izračunanih odstotkov, na eno decimalko"""
+    return (sum(values, Decimal(0)) / Decimal(len(values))).quantize(Decimal("0.1"))
+
+
+def vehicle_utilization(date_from, date_to):
+    """Po vozilih in dnevih vrne odstotek nosilnosti in palet za ture v obdobju"""
+    tours = (
+        Tour.objects.filter(
+            dispatch_date__gte=date_from,
+            dispatch_date__lte=date_to,
+            status__in=UTILIZATION_STATUSES,
+        )
+        .select_related("vehicle")
+        .prefetch_related("stops__order")
+        .order_by("vehicle__registration_number", "dispatch_date", "id")
+    )
+    by_vehicle = {}
+    for tour in tours:
+        load = tour_load(tour)
+        weight_percent = utilization_percent(load["total_weight_kg"], tour.vehicle.max_load_kg)
+        pallets_percent = utilization_percent(load["total_pallets"], tour.vehicle.pallet_spaces)
+        by_vehicle.setdefault(tour.vehicle, []).append({
+            "date": tour.dispatch_date.isoformat(),
+            "tour_id": tour.id,
+            "status": tour.status,
+            "weight_percent": weight_percent,
+            "pallets_percent": pallets_percent,
+            "weight_low": weight_percent < LOW_UTILIZATION,
+            "pallets_low": pallets_percent < LOW_UTILIZATION,
+        })
+
+    vehicles = []
+    for vehicle, days in by_vehicle.items():
+        vehicles.append({
+            "id": vehicle.id,
+            "registration_number": vehicle.registration_number,
+            "days": days,
+            "average_weight_percent": average_percent([day["weight_percent"] for day in days]),
+            "average_pallets_percent": average_percent([day["pallets_percent"] for day in days]),
+        })
+    return vehicles

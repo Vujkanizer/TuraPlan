@@ -12,6 +12,7 @@ import OrderSearchPage from "./pages/OrderSearchPage.jsx";
 import TourBuilderPage from "./pages/TourBuilderPage.jsx";
 import TourDetailPage from "./pages/TourDetailPage.jsx";
 import ToursPage from "./pages/ToursPage.jsx";
+import UtilizationPage from "./pages/UtilizationPage.jsx";
 
 // Seznam strani: vsak naslov (path) prikaže svojo komponento
 export default function App() {
@@ -39,6 +40,14 @@ export default function App() {
         <Route
           path="/orders/search"
           element={<ProtectedRoute role={ROLES.DISPATCHER}><OrderSearchPage /></ProtectedRoute>}
+        />
+        <Route
+          path="/utilization"
+          element={(
+            <ProtectedRoute roles={[ROLES.DISPATCHER, ROLES.ADMIN]}>
+              <UtilizationPage />
+            </ProtectedRoute>
+          )}
         />
         <Route
           path="/my-tours"

@@ -1,0 +1,12 @@
+---
+description: Skupna pravila TuraPlan za vsak pogovor z agentom
+alwaysApply: true
+---
+
+# TuraPlan
+
+- Najprej preberi `AGENTS.md`. Pred spremembo obnašanja preberi pripadajočo zgodbo v `docs/05-uporabniske-zgodbe.md`.
+- Besedila v vmesniku so slovenska. Poslovna pravila so v `backend/tours/services.py`, klici API samo v `frontend/src/api/client.js`.
+- Pred zaključkom zaženi lint in teste iz `AGENTS.md` za del, ki si ga spremenil.
+- Brez izrecne potrditve ne spreminjaj migracij, `.github/workflows/`, `.env`, skrivnosti, `seed_data.py`, `package-lock.json` in `requirements.txt`.
+- Git ukazov ne poganjaj, razen če uporabnik to izrecno zahteva. Ne izvajaj `git push --force` in `rm -rf`.

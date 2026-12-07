@@ -18,9 +18,11 @@ from .views import (
     TourStopsView,
     TourSuggestedOrderView,
     TourUnconfirmView,
+    VehicleUtilizationView,
 )
 
 urlpatterns = [
+    path("vehicle-utilization/", VehicleUtilizationView.as_view(), name="vehicle-utilization"),
     path("tours/", TourListView.as_view(), name="tour-list"),
     path("tours/options/", TourOptionsView.as_view(), name="tour-options"),
     path("tours/<int:pk>/", TourDetailView.as_view(), name="tour-detail"),

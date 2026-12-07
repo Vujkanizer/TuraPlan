@@ -1,0 +1,13 @@
+---
+description: React strani, vloge in klici API
+globs: frontend/src/**/*.{js,jsx}
+alwaysApply: false
+---
+
+# Frontend
+
+- Nova stran je v `src/pages/`, pot v `App.jsx`, klic v `src/api/client.js`.
+- Stran za eno vlogo ovij z `<ProtectedRoute role={ROLES.DISPATCHER}>`. Za več vlog uporabi `roles={[...]}`.
+- Napako iz API pokaži z `error.message`. Med nalaganjem izpiši »Nalagam …«.
+- Števila in datume oblikuj s funkcijami iz `src/format.js`, ne z ročnim nizom.
+- Pred zaključkom v mapi `frontend` zaženi `npm run lint` in `npm test`.

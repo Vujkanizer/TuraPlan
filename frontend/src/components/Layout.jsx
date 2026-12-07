@@ -1,6 +1,6 @@
 import { Link, Outlet } from "react-router-dom";
 import { useAuth } from "../auth/useAuth.js";
-import { ROLE_LABELS } from "../auth/roles.js";
+import { ROLE_LABELS, ROLES } from "../auth/roles.js";
 
 // Skupna postavitev vseh strani: glava zgoraj, vsebina strani spodaj
 export default function Layout() {
@@ -15,6 +15,9 @@ export default function Layout() {
           </Link>
           {user && (
             <div className="d-flex align-items-center gap-3">
+              {(user.role === ROLES.DISPATCHER || user.role === ROLES.ADMIN) && (
+                <Link to="/utilization">Izkoriščenost</Link>
+              )}
               <span className="small">
                 {user.first_name} {user.last_name} · {ROLE_LABELS[user.role]}
               </span>

@@ -1,0 +1,18 @@
+---
+description: Django REST končne točke in pytest testi
+globs: backend/**/*.py
+alwaysApply: false
+---
+
+# Backend
+
+- Novo pravilo dodaj v `tours/services.py` in ga pokliči iz tankega pogleda v `tours/views.py`.
+- Pot dodaj v `tours/urls.py`. Ime testa je `test_<obnašanje>` v `tours/tests/test_<funkcija>_api.py`.
+- Disponent je `IsDispatcher`, voznik `IsDriver`, administrator `IsAdmin`. Tuja vloga dobi 403, neprijavljen uporabnik 401.
+- Datum iz poizvedbe beri z `parse_date`. Napačen datum vrne 400.
+- Testi uporabljajo `dispatcher_client` in `driver_client` iz `conftest.py`. Nominatim in OSRM ostaneta zamenjana, testa ne kličeta prave storitve.
+
+```python
+def test_driver_cannot_open_resource(driver_client):
+    assert driver_client.get("/api/vehicle-utilization/").status_code == 403
+```
