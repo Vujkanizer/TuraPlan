@@ -151,7 +151,7 @@ docker compose exec backend pytest   # z Dockerjem
 pytest                               # brez Dockerja, v mapi backend
 ```
 
-- Backend ima 124 testov (pytest-django), frontend avtomatskih testov nima
+- Backend testi so pytest-django, frontend testi so Vitest (`npm test` v mapi `frontend`)
 - Testi uporabljajo začasno bazo in ne spremenijo prave baze
 - Testi ne kličejo zunanjih storitev (Nominatim, OSRM), zato ne potrebujejo interneta; zamenjava je v `backend/tours/tests/conftest.py`
 
@@ -170,6 +170,7 @@ pytest                               # brez Dockerja, v mapi backend
 | `tours/tests/test_geocoding.py` | 6 | samodejna lokacija stranke (US-11) |
 | `tours/tests/test_suggested_order_api.py` | 9 | predlog vrstnega reda (US-12) |
 | `tours/tests/test_road_route_api.py` | 10 | pot po cestah, predlog po cestni razdalji, delovanje brez OSRM (US-16) |
+| `tours/tests/test_utilization_api.py` | 10 | izkoriščenost vozil po dnevih, povprečje in dostop po vlogah (US-13) |
 
 Preverjanje kode frontenda:
 
@@ -202,6 +203,21 @@ Projekt je zaenkrat pripravljen za lokalni zagon. Pri namestitvi na strežnik je
 - `seed_data` izbriše obstoječe ture, naročila, stranke in vozila, zato ni primeren za vsak zagon, če baza ostaja ohranjena
 - Frontend je po `npm run build` navadna statična stran v mapi `frontend/dist/`; ker poti ureja React Router, mora gostovanje vse poti (npr. `/tours/5`) preusmeriti na `index.html`, sicer osvežitev podstrani vrne 404
 - `DJANGO_CORS_ORIGINS` mora vsebovati točen naslov nameščenega frontenda (z `https://`), `VITE_API_URL` pa naslov nameščenega backenda s `/api` na koncu
+
+## Agentno programiranje
+
+Orodje je [Cursor](https://cursor.com). V Cursorju odpri mapo `TuraPlan`. Agent prebere `AGENTS.md` in pravila v `.cursor/rules/`.
+
+| Datoteka | Namen |
+|---|---|
+| `AGENTS.md` | ukazi, struktura, konvencije, kaj agent ne sme spreminjati |
+| `.cursor/rules/` | krajša pravila, ki jih Cursor doda k pogovoru |
+| `.cursor/skills/api-endpoint/` | postopek za novo API končno točko |
+| `.cursor/skills/pytest-api/` | postopek za pytest teste API-ja |
+| `.cursor/hooks.json` | po urejanju zažene linter; zavrne branje skrivnosti in nevarne ukaze |
+| `.cursor/mcp.json` | MCP strežnik Playwright, brez žetonov |
+
+Playwright vklopiš v Cursorju pod **Settings → Tools & MCP**. Strežnik zažene `npx`, gesla v konfiguraciji ni. Po vklopu lahko agent z njim odpre stran v brskalniku.
 
 ## Dokumentacija
 

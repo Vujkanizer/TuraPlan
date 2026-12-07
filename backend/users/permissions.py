@@ -19,3 +19,12 @@ class IsDriver(BasePermission):
 
     def has_permission(self, request, view):
         return request.user.is_authenticated and request.user.role == User.Role.DRIVER
+
+
+class IsAdmin(BasePermission):
+    """Dostop ima samo prijavljen administrator"""
+
+    message = "Ni dostopa"
+
+    def has_permission(self, request, view):
+        return request.user.is_authenticated and request.user.role == User.Role.ADMIN

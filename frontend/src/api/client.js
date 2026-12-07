@@ -197,3 +197,12 @@ export function updateDeliveryNote(stopId, deliveryNote) {
 export function updateDriverNote(stopId, driverNote) {
   return apiRequest(`/stops/${stopId}/`, { method: "PATCH", body: { driver_note: driverNote } });
 }
+
+// Izkoriščenost vozil v obdobju. Brez datumov backend vzame zadnjih 7 dni.
+export function getVehicleUtilization(dateFrom, dateTo) {
+  const params = new URLSearchParams();
+  if (dateFrom) params.set("date_from", dateFrom);
+  if (dateTo) params.set("date_to", dateTo);
+  const query = params.toString();
+  return apiRequest(`/vehicle-utilization/${query ? `?${query}` : ""}`);
+}
