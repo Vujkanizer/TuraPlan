@@ -212,8 +212,8 @@ Orodje je [Cursor](https://cursor.com). V Cursorju odpri mapo `TuraPlan`. Agent 
 |---|---|
 | `AGENTS.md` | ukazi, struktura, konvencije, kaj agent ne sme spreminjati |
 | `.cursor/rules/` | krajša pravila, ki jih Cursor doda k pogovoru |
-| `.cursor/skills/api-endpoint/` | postopek za novo API končno točko |
-| `.cursor/skills/pytest-api/` | postopek za pytest teste API-ja |
+| `.agents/skills/api-endpoint/` | postopek za novo API končno točko |
+| `.agents/skills/pytest-api/` | postopek za pytest teste API-ja |
 | `.cursor/hooks.json` | po urejanju zažene linter; zavrne branje skrivnosti in nevarne ukaze |
 | `.cursor/mcp.json` | MCP strežnik Playwright, brez žetonov |
 

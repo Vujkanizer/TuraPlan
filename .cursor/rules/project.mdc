@@ -6,6 +6,7 @@ alwaysApply: true
 # TuraPlan
 
 - Najprej preberi `AGENTS.md`. Pred spremembo obnašanja preberi pripadajočo zgodbo v `docs/05-uporabniske-zgodbe.md`.
+- Novo API točko delaj po skillu `api-endpoint`, nove API teste po skillu `pytest-api`. Oba sta v `.agents/skills/`.
 - Besedila v vmesniku so slovenska. Poslovna pravila so v `backend/tours/services.py`, klici API samo v `frontend/src/api/client.js`.
 - Pred zaključkom zaženi lint in teste iz `AGENTS.md` za del, ki si ga spremenil.
 - Brez izrecne potrditve ne spreminjaj migracij, `.github/workflows/`, `.env`, skrivnosti, `seed_data.py`, `package-lock.json` in `requirements.txt`.
