@@ -6,6 +6,7 @@ alwaysApply: false
 
 # Backend
 
+- Postopek za novo točko je skill `api-endpoint`, postopek za teste je skill `pytest-api`.
 - Novo pravilo dodaj v `tours/services.py` in ga pokliči iz tankega pogleda v `tours/views.py`.
 - Pot dodaj v `tours/urls.py`. Ime testa je `test_<obnašanje>` v `tours/tests/test_<funkcija>_api.py`.
 - Disponent je `IsDispatcher`, voznik `IsDriver`, administrator `IsAdmin`. Tuja vloga dobi 403, neprijavljen uporabnik 401.
