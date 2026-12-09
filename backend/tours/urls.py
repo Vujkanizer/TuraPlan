@@ -3,8 +3,8 @@ from django.urls import path
 from .views import (
     MyTourListView,
     OrderListView,
-    OrderSearchView,
     OrdersByRegionView,
+    OrderSearchView,
     StopDeliveryNoteView,
     StopDetailView,
     StopMoveView,
