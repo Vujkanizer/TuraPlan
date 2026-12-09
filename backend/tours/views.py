@@ -32,6 +32,7 @@ from .services import (
     mark_stop,
     move_stop,
     move_stop_to,
+    orders_by_region,
     remove_stop,
     road_route,
     search_orders,
@@ -156,6 +157,15 @@ class OrderListView(generics.ListAPIView):
 
     def get_serializer_context(self):
         return {**super().get_serializer_context(), "date": self.get_date()}
+
+
+class OrdersByRegionView(APIView):
+    """GET /api/orders/by-region/ nerazporejena naročila po regijah (US-09)"""
+
+    permission_classes = [IsDispatcher]
+
+    def get(self, request):
+        return Response({"regions": orders_by_region()})
 
 
 class OrderSearchView(generics.ListAPIView):

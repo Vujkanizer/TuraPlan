@@ -50,7 +50,7 @@ Frontend: http://localhost:5173. API: http://localhost:8000/api/health/.
 - `frontend/` je React in Vite. Strani so v `src/pages/`, komponente v `src/components/`, klici API samo v `src/api/client.js`, vloge v `src/auth/roles.js`.
 - `backend/` je Django. `users` je prijava in vloge, `tours` so dostave. Pravila so v `tours/services.py`, pogledi v `tours/views.py`, poti v `tours/urls.py`, testi v `tours/tests/`.
 - `docs/05-uporabniske-zgodbe.md` so uporabniške zgodbe. `docs/adr/` so arhitekturne odločitve. `docs/specs/` so specifikacije novih funkcij.
-- `.github/workflows/ci-cd.yml` je cevovod. `.cursor/` so pravila, hooki in MCP.
+- `.github/workflows/ci-cd.yml` je cevovod. `.cursor/` so pravila, hooki in MCP. `mcp-server/` je lasten MCP strežnik, ki kliče API. Gesla bere iz okolja.
 
 ## Kdaj prebrati dokumentacijo
 
@@ -86,4 +86,4 @@ Po spremembi kode zaženi lint in teste za del, ki si ga spremenil. Ne zaključi
 - Hook `beforeReadFile` zavrne `.env`, `*.pem`, `*.key`, `id_rsa`, `id_ed25519` in `credentials.json`. `.env.example` je dovoljen.
 - Hook `beforeShellExecution` zavrne `rm -rf`, `git push --force`, `git push -f` in `Remove-Item -Recurse`.
 - Hook `afterFileEdit` na `.js` in `.jsx` zažene oxlint, na `.py` pa Ruff, če je nameščen.
-- Playwright MCP je v `.cursor/mcp.json`, brez žetonov.
+- Playwright MCP je v `.cursor/mcp.json`, brez žetonov. Strežnik `turaplan` v isti datoteki kliče `https://turaplan-mcp.onrender.com/mcp`. Žeton je okoljska spremenljivka `MCP_AUTH_TOKEN`.

@@ -198,7 +198,10 @@ export function updateDriverNote(stopId, driverNote) {
   return apiRequest(`/stops/${stopId}/`, { method: "PATCH", body: { driver_note: driverNote } });
 }
 
-// Izkoriščenost vozil v obdobju. Brez datumov backend vzame zadnjih 7 dni.
+// Nerazporejena naročila, združena po regiji stranke
+export function getOrdersByRegion() {
+  return apiRequest("/orders/by-region/");
+}
 export function getVehicleUtilization(dateFrom, dateTo) {
   const params = new URLSearchParams();
   if (dateFrom) params.set("date_from", dateFrom);

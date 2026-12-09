@@ -15,6 +15,9 @@ export default function Layout() {
           </Link>
           {user && (
             <div className="d-flex align-items-center gap-3">
+              {user.role === ROLES.DISPATCHER && (
+                <Link to="/orders/regions">Regije</Link>
+              )}
               {(user.role === ROLES.DISPATCHER || user.role === ROLES.ADMIN) && (
                 <Link to="/utilization">Izkoriščenost</Link>
               )}

@@ -3,6 +3,7 @@ from django.urls import path
 from .views import (
     MyTourListView,
     OrderListView,
+    OrdersByRegionView,
     OrderSearchView,
     StopDeliveryNoteView,
     StopDetailView,
@@ -39,5 +40,6 @@ urlpatterns = [
     path("stops/<int:pk>/result/", StopResultView.as_view(), name="stop-result"),
     path("stops/<int:pk>/delivery-note/", StopDeliveryNoteView.as_view(), name="stop-delivery-note"),
     path("orders/", OrderListView.as_view(), name="order-list"),
+    path("orders/by-region/", OrdersByRegionView.as_view(), name="orders-by-region"),
     path("orders/search/", OrderSearchView.as_view(), name="order-search"),
 ]

@@ -3,6 +3,12 @@
     "playwright": {
       "command": "npx",
       "args": ["-y", "@playwright/mcp@latest"]
+    },
+    "turaplan": {
+      "url": "https://turaplan-mcp.onrender.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:MCP_AUTH_TOKEN}"
+      }
     }
   }
 }
