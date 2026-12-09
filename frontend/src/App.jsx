@@ -9,6 +9,7 @@ import MyToursPage from "./pages/MyToursPage.jsx";
 import NewTourPage from "./pages/NewTourPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import OrderSearchPage from "./pages/OrderSearchPage.jsx";
+import RegionsPage from "./pages/RegionsPage.jsx";
 import TourBuilderPage from "./pages/TourBuilderPage.jsx";
 import TourDetailPage from "./pages/TourDetailPage.jsx";
 import ToursPage from "./pages/ToursPage.jsx";
@@ -40,6 +41,10 @@ export default function App() {
         <Route
           path="/orders/search"
           element={<ProtectedRoute role={ROLES.DISPATCHER}><OrderSearchPage /></ProtectedRoute>}
+        />
+        <Route
+          path="/orders/regions"
+          element={<ProtectedRoute role={ROLES.DISPATCHER}><RegionsPage /></ProtectedRoute>}
         />
         <Route
           path="/utilization"

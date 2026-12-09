@@ -171,6 +171,7 @@ pytest                               # brez Dockerja, v mapi backend
 | `tours/tests/test_suggested_order_api.py` | 9 | predlog vrstnega reda (US-12) |
 | `tours/tests/test_road_route_api.py` | 10 | pot po cestah, predlog po cestni razdalji, delovanje brez OSRM (US-16) |
 | `tours/tests/test_utilization_api.py` | 10 | izkoriščenost vozil po dnevih, povprečje in dostop po vlogah (US-13) |
+| `tours/tests/test_regions_api.py` | 4 | nerazporejena naročila po regijah, zamuda in razlog nedostave (US-09) |
 
 Preverjanje kode frontenda:
 
@@ -215,9 +216,10 @@ Orodje je [Cursor](https://cursor.com). V Cursorju odpri mapo `TuraPlan`. Agent 
 | `.agents/skills/api-endpoint/` | postopek za novo API končno točko |
 | `.agents/skills/pytest-api/` | postopek za pytest teste API-ja |
 | `.cursor/hooks.json` | po urejanju zažene linter; zavrne branje skrivnosti in nevarne ukaze |
-| `.cursor/mcp.json` | MCP strežnik Playwright, brez žetonov |
+| `.cursor/mcp.json` | Playwright in naslov lastnega MCP strežnika na Renderju |
+| `mcp-server/` | MCP strežnik, ki kliče backend; zagon in orodja so v `mcp-server/README.md` |
 
-Playwright vklopiš v Cursorju pod **Settings → Tools & MCP**. Strežnik zažene `npx`, gesla v konfiguraciji ni. Po vklopu lahko agent z njim odpre stran v brskalniku.
+Playwright vklopiš v Cursorju z `Ctrl+Shift+P`, ukaz **Open Customize**, zavihek **MCP**. Strežnik zažene `npx`, gesla v konfiguraciji ni. Agent ga je uporabil za odprtje https://tura-plan.vercel.app/.
 
 ## Dokumentacija
 

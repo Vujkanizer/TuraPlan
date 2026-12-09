@@ -110,6 +110,40 @@ def unassigned_orders(date=None, region=None):
     return orders.order_by("dispatch_deadline", "number")
 
 
+def orders_by_region(today=None):
+    """Nerazporejena naročila, združena po regiji, s seštevkom teže in palet"""
+    today = today or timezone.localdate()
+    orders = unassigned_orders().prefetch_related("stops__tour")
+    grouped = {}
+    for order in orders:
+        grouped.setdefault(order.customer.region, []).append(order)
+
+    regions = []
+    for region in sorted(grouped):
+        items = sorted(grouped[region], key=lambda order: (order.dispatch_deadline, order.number))
+        regions.append({
+            "region": region,
+            "order_count": len(items),
+            "total_weight_kg": sum((order.weight_kg for order in items), Decimal(0)),
+            "total_pallets": sum((order.pallets for order in items), Decimal(0)),
+            "orders": [
+                {
+                    "id": order.id,
+                    "number": order.number,
+                    "customer": order.customer.name,
+                    "dispatch_deadline": order.dispatch_deadline,
+                    "weight_kg": order.weight_kg,
+                    "pallets": order.pallets,
+                    "status": order.status,
+                    "is_late": order.dispatch_deadline < today,
+                    "not_delivered_reason": not_delivered_reason(order),
+                }
+                for order in items
+            ],
+        })
+    return regions
+
+
 def search_orders(query):
     """Naročila s točno to številko ali z nazivom stranke, ki vsebuje iskano besedilo (vsaj 3 znaki)"""
     query = query.strip()
