@@ -159,6 +159,9 @@ if (process.env.RENDER_EXTERNAL_HOSTNAME) hosts.add(process.env.RENDER_EXTERNAL_
 const app = createMcpExpressApp({ host: "0.0.0.0", allowedHosts: [...hosts] });
 const nodeHandler = toNodeHandler(createMcpHandler(buildServer));
 
+app.get("/", (_req, res) => {
+  res.json({ ok: true });
+});
 app.get("/health", (_req, res) => {
   res.json({ ok: true });
 });
@@ -166,7 +169,9 @@ app.all("/mcp", requireToken, (req, res) => {
   void nodeHandler(req, res, req.body);
 });
 
+// Render port ne vidi, če se proces veže samo na 0.0.0.0. Brez naslova Node odpre ::.
 const port = Number(process.env.PORT || 3000);
-app.listen(port, "0.0.0.0", () => {
-  console.log(`TuraPlan MCP posluša na ${port}`);
+const server = app.listen(port, () => {
+  const address = server.address();
+  console.log(`TuraPlan MCP posluša na ${address.address}:${address.port}`);
 });
